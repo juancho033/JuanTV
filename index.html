@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JuanTV - Reproductor IPTV</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <button id="sidebar-toggle" class="sidebar-toggle-btn" title="Ocultar/Mostrar panel">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="white"/></svg>
+      </button>
+      <h1>JuanTV</h1>
+      <p class="subtitle">IPTV Legal</p>
+    </div>
+    <div class="playlist-selector">
+      <label for="playlist-select">Lista de canales:</label>
+      <select id="playlist-select">
+        <option value="">Seleccionar lista...</option>
+        <optgroup label="Latinoamérica">
+          <option value="https://iptv-org.github.io/iptv/regions/latam.m3u">Latinoamérica (todos)</option>
+          <option value="https://iptv-org.github.io/iptv/countries/co.m3u">Colombia</option>
+          <option value="https://iptv-org.github.io/iptv/countries/mx.m3u">México</option>
+          <option value="https://iptv-org.github.io/iptv/countries/ar.m3u">Argentina</option>
+          <option value="https://iptv-org.github.io/iptv/countries/cl.m3u">Chile</option>
+          <option value="https://iptv-org.github.io/iptv/countries/pe.m3u">Perú</option>
+          <option value="https://iptv-org.github.io/iptv/countries/ec.m3u">Ecuador</option>
+          <option value="https://iptv-org.github.io/iptv/countries/ve.m3u">Venezuela</option>
+          <option value="https://iptv-org.github.io/iptv/countries/br.m3u">Brasil</option>
+          <option value="https://iptv-org.github.io/iptv/countries/uy.m3u">Uruguay</option>
+          <option value="https://iptv-org.github.io/iptv/countries/py.m3u">Paraguay</option>
+          <option value="https://iptv-org.github.io/iptv/countries/bo.m3u">Bolivia</option>
+          <option value="https://iptv-org.github.io/iptv/countries/cr.m3u">Costa Rica</option>
+          <option value="https://iptv-org.github.io/iptv/countries/pa.m3u">Panamá</option>
+          <option value="https://iptv-org.github.io/iptv/countries/gt.m3u">Guatemala</option>
+          <option value="https://iptv-org.github.io/iptv/countries/cu.m3u">Cuba</option>
+          <option value="https://iptv-org.github.io/iptv/countries/do.m3u">República Dominicana</option>
+          <option value="https://iptv-org.github.io/iptv/countries/hn.m3u">Honduras</option>
+          <option value="https://iptv-org.github.io/iptv/countries/sv.m3u">El Salvador</option>
+          <option value="https://iptv-org.github.io/iptv/countries/ni.m3u">Nicaragua</option>
+        </optgroup>
+        <optgroup label="Categorías">
+          <option value="https://iptv-org.github.io/iptv/categories/news.m3u">Noticias</option>
+          <option value="https://iptv-org.github.io/iptv/categories/sports.m3u">Deportes</option>
+          <option value="https://iptv-org.github.io/iptv/categories/entertainment.m3u">Entretenimiento</option>
+          <option value="https://iptv-org.github.io/iptv/categories/music.m3u">Música</option>
+          <option value="https://iptv-org.github.io/iptv/categories/movies.m3u">Películas</option>
+          <option value="https://iptv-org.github.io/iptv/categories/kids.m3u">Infantil</option>
+          <option value="https://iptv-org.github.io/iptv/categories/documentary.m3u">Documentales</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="custom-url-section">
+      <label for="custom-url">Tu lista M3U:</label>
+      <div class="url-input-group">
+        <input type="url" id="custom-url" placeholder="https://ejemplo.com/lista.m3u">
+        <button id="load-url-btn" class="btn-yellow">Cargar</button>
+      </div>
+      <p id="url-error" class="error-msg"></p>
+    </div>
+    <div class="channel-search">
+      <input type="text" id="channel-search" placeholder="Buscar canales...">
+    </div>
+    <div id="channel-list" class="channel-list">
+      <div class="loading">Selecciona una lista para cargar canales</div>
+    </div>
+  </aside>
+  <main id="main-content">
+    <div id="player-container">
+      <div class="video-container">
+        <video id="video-player" playsinline></video>
+        <div id="player-overlay">
+          <div id="player-status">Listo</div>
+          <div id="current-channel-info">
+            <img id="channel-logo" src="" alt="">
+            <span id="channel-name">JuanTV</span>
+          </div>
+        </div>
+        <div id="shortcuts-hint">
+          <span>Espacio: Play/Pausa</span>
+          <span>R: Recargar</span>
+          <span>F: Pantalla completa</span>
+        </div>
+        <div id="player-controls" class="controles-barra">
+          <button id="play-pause-btn" class="ctrl-btn" title="Reproducir/Pausa">
+            <svg viewBox="0 0 24 24" width="24" height="24"><polygon points="6,4 20,12 6,20" fill="white"/></svg>
+          </button>
+          <button id="reload-btn" class="ctrl-btn" title="Recargar reproductor">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="white"/></svg>
+          </button>
+          <div id="progress-bar">
+            <div id="progress-current">00:00</div>
+            <input type="range" id="seek-bar" value="0" min="0" max="100" step="0.1">
+            <div id="progress-duration">00:00</div>
+          </div>
+          <button id="fullscreen-btn" class="ctrl-btn" title="Pantalla completa">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" fill="white"/></svg>
+          </button>
+          <button id="volume-btn" class="ctrl-btn" title="Volumen">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="white"/></svg>
+          </button>
+          <input type="range" id="volume-bar" min="0" max="1" step="0.05" value="1">
+        </div>
+        <div id="error-container" class="hidden">
+          <div class="error-box">
+            <h3 id="error-title">Error</h3>
+            <p id="error-message"></p>
+            <button id="error-reload-btn" class="btn-yellow">Reintentar</button>
+            <button id="error-dismiss-btn" class="btn-green">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="js/m3u-parser.js"></script>
+<script src="js/player.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
